@@ -1,0 +1,3 @@
+kernel id, kernel mangled name, grid_dimX, grid_dimY, grid_dimZ, #blocks, block_dimX, block_dimY, block_dimZ, #threads, total_insts, total_reported_insts
+kernel-1-ctx_0x563f364aec70.trace.xz, _Z13quantize_q8_1PKfPvlllllj5uint3, 8, 2, 1, 16, 256, 1, 1, 256, 12160,12160
+kernel-2-ctx_0x563f364aec70.trace.xz, _Z13mul_mat_vec_qIL9ggml_type12ELi2ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj5uint3jjjS7_jjjS7_jjjj, 4096, 1, 1, 4096, 32, 4, 1, 128, 4927488,4927488
