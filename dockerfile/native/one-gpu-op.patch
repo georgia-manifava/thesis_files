@@ -1,0 +1,28 @@
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -12,6 +12,7 @@
+ #include "ggml-backend-impl.h"
+ #include "ggml-alloc.h"
+ #include "ggml-impl.h"
++#include "ggml-one-gpu-op.h"
+ 
+ #include <assert.h>
+ #include <limits.h>
+@@ -2157,7 +2158,7 @@
+         }
+ 
+         if (!sched->callback_eval) {
+-            enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &split->graph);
++            enum ggml_status ec = ggml_one_gpu_op::compute(split_backend, &split->graph);
+             if (ec != GGML_STATUS_SUCCESS) {
+                 return ec;
+             }
+@@ -2179,7 +2180,7 @@
+ 
+                 struct ggml_cgraph gv = ggml_graph_view(&split->graph, j0, j1 + 1);
+ 
+-                enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &gv);
++                enum ggml_status ec = ggml_one_gpu_op::compute(split_backend, &gv);
+                 if (ec != GGML_STATUS_SUCCESS) {
+                     return ec;
+                 }

@@ -1,0 +1,3 @@
+kernel,sim_cycles,configured_core_MHz,sim_us,real_us_previously_reported,relative_difference_percent
+quantize_q8_1,6007,1132,5.306537102473499,4.352,21.933297391394714
+mul_mat_vec_q,44005,1132,38.87367491166078,24.032,61.757968174354104

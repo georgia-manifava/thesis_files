@@ -1,0 +1,23 @@
+[one-gpu-op][metadata] A
+  host_ptr=0x7f7bb0000000
+  buffer=CUDA0 buffer_size=9519104
+  type=12
+  ne=[2048,8192,1,1]
+  nb=[144,1152,9437184,9437184]
+  nbytes=9437184
+[one-gpu-op][metadata] B
+  host_ptr=0x7f7bb0900000
+  buffer=CUDA0 buffer_size=9519104
+  type=0
+  ne=[2048,2,1,1]
+  nb=[4,8192,16384,16384]
+  nbytes=16384
+[one-gpu-op][metadata] RESULT
+  host_ptr=0x7f7bb0904000
+  buffer=CUDA0 buffer_size=9519104
+  type=0
+  ne=[8192,2,1,1]
+  nb=[4,32768,65536,65536]
+  nbytes=65536
+[one-gpu-op][metadata] node_name=ffn_up-0 device=CUDA0
+[one-gpu-op] completed count=1 tensor=ffn_up-0 device=CUDA0 op=MUL_MAT
