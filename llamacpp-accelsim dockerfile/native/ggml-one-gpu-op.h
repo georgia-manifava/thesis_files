@@ -127,8 +127,34 @@ static ggml_status compute_matmul(ggml_tensor * node) {
             "[one-gpu-op][metadata] node_name=%s device=%s\n",
             ggml_get_name(node),
             device_name);
+        std::fprintf(stderr,
+            "[one-gpu-op][metadata] source_A=%s source_B=%s\n",
+            ggml_get_name(node->src[0]),
+            ggml_get_name(node->src[1]));
     }
     //logging ends
+
+    const char * b_dump_path = std::getenv("GGML_ONE_GPU_B_DUMP");
+    if (b_dump_path && b_dump_path[0]) {
+        const ggml_tensor * b_source = node->src[1];
+        std::FILE * dump_file = std::fopen(b_dump_path, "wb");
+        if (!dump_file) {
+            std::fprintf(stderr, "[one-gpu-op][dump] could not open B dump path=%s\n", b_dump_path);
+            return fail("could not open B dump file");
+        }
+        const size_t expected_bytes = ggml_nbytes(b_source);
+        const size_t written_bytes = std::fwrite(b_source->data, 1, expected_bytes, dump_file);
+        const int close_status = std::fclose(dump_file);
+        if (written_bytes != expected_bytes || close_status != 0) {
+            std::fprintf(stderr,
+                "[one-gpu-op][dump] incomplete B dump path=%s expected=%zu written=%zu\n",
+                b_dump_path, expected_bytes, written_bytes);
+            return fail("could not write complete B dump file");
+        }
+        std::fprintf(stderr,
+            "[one-gpu-op][dump] B source=%s type=%d bytes=%zu path=%s\n",
+            ggml_get_name(b_source), (int) b_source->type, expected_bytes, b_dump_path);
+    }
 
     ggml_backend_tensor_copy(node->src[0], a);
     ggml_backend_tensor_copy(node->src[1], b);
